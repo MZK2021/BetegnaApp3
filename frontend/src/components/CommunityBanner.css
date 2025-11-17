@@ -1,0 +1,153 @@
+.community-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.community-banner-item {
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  min-height: 140px;
+  /* Ensure background image is visible */
+  background-color: var(--deep-royal-blue);
+}
+
+/* Minimal overlay - images should be clearly visible */
+.community-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+  z-index: 1;
+}
+
+.community-banner-item:hover .community-banner-overlay {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Gold accent overlay on hover */
+.community-banner-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 204, 51, 0.2) 0%,
+    rgba(255, 204, 51, 0.1) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+
+.community-banner-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(10, 26, 79, 0.5), 0 0 20px rgba(255, 204, 51, 0.3);
+  border-color: var(--gold-accent);
+}
+
+.community-banner-item:hover::before {
+  opacity: 1;
+}
+
+.community-banner-text {
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+  text-shadow: 
+    0 2px 12px rgba(0, 0, 0, 1),
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(255, 204, 51, 0.7);
+  line-height: 1.4;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 26, 79, 0.85) 0%,
+    rgba(5, 11, 34, 0.9) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  border: 2px solid rgba(255, 204, 51, 0.5);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    0 4px 20px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(255, 204, 51, 0.4);
+  transition: all 0.3s;
+}
+
+.community-banner-item:hover .community-banner-text {
+  text-shadow: 
+    0 2px 12px rgba(0, 0, 0, 1),
+    0 4px 20px rgba(0, 0, 0, 0.9),
+    0 0 35px rgba(255, 204, 51, 0.8),
+    0 0 50px rgba(255, 204, 51, 0.5);
+  background: linear-gradient(
+    135deg,
+    rgba(10, 26, 79, 0.7) 0%,
+    rgba(5, 11, 34, 0.8) 100%
+  );
+  border-color: rgba(255, 204, 51, 0.7);
+  transform: scale(1.02);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 6px 20px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(255, 204, 51, 0.5);
+}
+
+@media (max-width: 768px) {
+  .community-banner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .community-banner-item {
+    padding: 1.5rem 1.25rem;
+    min-height: 120px;
+  }
+  
+  .community-banner-text {
+    font-size: 1.05rem;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .community-banner {
+    gap: 0.875rem;
+  }
+  
+  .community-banner-item {
+    padding: 1.25rem 1rem;
+    min-height: 110px;
+  }
+  
+  .community-banner-text {
+    font-size: 0.95rem;
+    padding: 0.5rem;
+  }
+}
+
